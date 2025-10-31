@@ -1,0 +1,3083 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الطوارئ الكهربائية - كهرباء منطقة مأرب</title>
+    <meta name="description" content="نظام متكامل لإدارة الطوارئ ومراقبة الشبكة الكهربائية في منطقة مأرب">
+    <meta name="keywords" content="كهرباء مأرب, الطوارئ, المراقبة, الشبكة الكهربائية, إدارة الأعطال">
+    <meta name="author" content="كهرباء منطقة مأرب - إدارة الحاسوب">
+    <meta name="robots" content="index, follow">
+    
+    <!-- SSL Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net https://unpkg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.firebaseio.com https://www.google-analytics.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="نظام إدارة الطوارئ الكهربائية - كهرباء منطقة مأرب">
+    <meta property="og:description" content="نظام متكامل لإدارة الطوارئ ومراقبة الشبكة الكهربائية">
+    <meta property="og:image" content="https://marib-electricity.gov.ye/assets/og-image.jpg">
+    <meta property="og:url" content="https://marib-electricity.gov.ye">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_YE">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="نظام إدارة الطوارئ الكهربائية">
+    <meta name="twitter:description" content="نظام متكامل لإدارة الطوارئ ومراقبة الشبكة الكهربائية">
+    <meta name="twitter:image" content="https://marib-electricity.gov.ye/assets/twitter-image.jpg">
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/x-icon" href="https://marib-electricity.gov.ye/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://marib-electricity.gov.ye/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://marib-electricity.gov.ye/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://marib-electricity.gov.ye/favicon-16x16.png">
+    <link rel="manifest" href="https://marib-electricity.gov.ye/manifest.json">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#ff6b35">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="كهرباء مأرب">
+    <meta name="application-name" content="Marib Electricity">
+    <meta name="msapplication-TileColor" content="#ff6b35">
+    <meta name="msapplication-config" content="https://marib-electricity.gov.ye/browserconfig.xml">
+    
+    <!-- Preconnect to External Domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://www.gstatic.com">
+    <link rel="preconnect" href="https://marib-electricity.gov.ye">
+    
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="//www.gstatic.com">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #34a853;
+            --danger-color: #ea4335;
+            --warning-color: #fbbc04;
+            --dark-bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text-light: #e8e8e8;
+            --border-color: #2d3561;
+            --admin-color: #9c27b0;
+            --user-color: #00bcd4;
+            --marib-color: #ff6b35;
+            --success-color: #00c851;
+            --info-color: #33b5e5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--card-bg) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-logo {
+            font-size: 4rem;
+            color: var(--marib-color);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .loading-text {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 107, 53, 0.3);
+            border-top: 4px solid var(--marib-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--card-bg);
+            border-left: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+            transform: translateX(0);
+        }
+
+        .sidebar.hidden {
+            transform: translateX(100%);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--marib-color), var(--primary-color));
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .sidebar-header h3 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .user-info {
+            padding: 15px 20px;
+            background: rgba(26, 115, 232, 0.1);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-details {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .user-avatar.admin {
+            background: var(--admin-color);
+            color: white;
+        }
+
+        .user-avatar.user {
+            background: var(--user-color);
+            color: white;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .user-type-badge {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .badge-admin {
+            background: var(--admin-color);
+            color: white;
+        }
+
+        .badge-user {
+            background: var(--user-color);
+            color: white;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-right: 3px solid transparent;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            background: rgba(26, 115, 232, 0.1);
+            border-right-color: var(--primary-color);
+        }
+
+        .menu-item.active {
+            background: rgba(26, 115, 232, 0.2);
+            border-right-color: var(--primary-color);
+        }
+
+        .menu-item.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        .menu-item.disabled:hover {
+            background: transparent;
+            border-right-color: transparent;
+        }
+
+        .menu-item i {
+            margin-left: 15px;
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            padding-bottom: 80px;
+            min-height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--marib-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(26, 115, 232, 0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Dashboard Cards */
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--marib-color);
+        }
+
+        /* Map Container */
+        #map {
+            height: 600px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--marib-color);
+            position: relative;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(22, 33, 62, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            z-index: 1000;
+            border: 1px solid var(--marib-color);
+            min-width: 250px;
+        }
+
+        .map-legend {
+            margin-top: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-left: 10px;
+            border: 2px solid white;
+        }
+
+        .real-time-indicator {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .real-time-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        /* Status Indicators */
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .status-online {
+            background-color: var(--secondary-color);
+        }
+
+        .status-warning {
+            background-color: var(--warning-color);
+        }
+
+        .status-offline {
+            background-color: var(--danger-color);
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--marib-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-icon {
+            color: var(--marib-color);
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Mobile Responsive */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: var(--marib-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .header-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            #map {
+                height: 400px;
+            }
+
+            .tab-navigation {
+                flex-wrap: wrap;
+            }
+
+            .tab-btn {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+        }
+
+        /* Error and Success Messages */
+        .error-message {
+            background: rgba(234, 67, 53, 0.1);
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: rgba(52, 168, 53, 0.1);
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Download Section */
+        .download-section {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, var(--marib-color), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+        }
+
+        /* SSL Certificate Badge */
+        .ssl-badge {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(52, 168, 53, 0.1);
+            border: 1px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+        }
+
+        .ssl-badge i {
+            color: var(--secondary-color);
+        }
+
+        .ssl-badge span {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Access Denied Message */
+        .access-denied {
+            text-align: center;
+            padding: 50px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            margin: 50px auto;
+            max-width: 600px;
+        }
+
+        .access-denied i {
+            font-size: 4rem;
+            color: var(--danger-color);
+            margin-bottom: 20px;
+        }
+
+        .access-denied h3 {
+            color: var(--danger-color);
+            margin-bottom: 20px;
+        }
+
+        /* Map Controls */
+        .map-controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .map-control-btn {
+            background: rgba(22, 33, 62, 0.9);
+            border: 1px solid var(--marib-color);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .map-control-btn:hover {
+            background: var(--marib-color);
+        }
+
+        .map-control-btn.active {
+            background: var(--marib-color);
+        }
+
+        /* Real-time Updates */
+        .update-timestamp {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(22, 33, 62, 0.9);
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            z-index: 1000;
+        }
+
+        /* Sync Animation */
+        .sync-animation {
+            display: inline-block;
+            animation: sync 2s linear infinite;
+        }
+
+        @keyframes sync {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Database Sync Status */
+        .sync-status {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(22, 33, 62, 0.9);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .sync-status.connected {
+            border-color: var(--secondary-color);
+        }
+
+        .sync-status.disconnected {
+            border-color: var(--danger-color);
+        }
+
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .sync-dot.connected {
+            background: var(--secondary-color);
+        }
+
+        .sync-dot.disconnected {
+            background: var(--danger-color);
+        }
+
+        /* Demo Mode Badge */
+        .demo-mode-badge {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid var(--marib-color);
+            border-radius: 8px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+        }
+
+        .demo-mode-badge i {
+            color: var(--marib-color);
+        }
+
+        .demo-mode-badge span {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Login Form Styles */
+        .login-section {
+            max-width: 500px;
+            margin: 50px auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: var(--marib-color);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: var(--text-light);
+            opacity: 0.8;
+        }
+
+        .user-type-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .user-type-card {
+            flex: 1;
+            padding: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(26, 115, 232, 0.05);
+        }
+
+        .user-type-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .user-type-card.selected {
+            border-color: var(--primary-color);
+            background: rgba(26, 115, 232, 0.2);
+        }
+
+        .user-type-card.admin {
+            border-color: var(--admin-color);
+        }
+
+        .user-type-card.admin.selected {
+            background: rgba(156, 39, 176, 0.2);
+            border-color: var(--admin-color);
+        }
+
+        .user-type-card.user {
+            border-color: var(--user-color);
+        }
+
+        .user-type-card.user.selected {
+            background: rgba(0, 188, 212, 0.2);
+            border-color: var(--user-color);
+        }
+
+        .user-type-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .admin .user-type-icon {
+            color: var(--admin-color);
+        }
+
+        .user .user-type-icon {
+            color: var(--user-color);
+        }
+
+        .form-floating {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-control {
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            background: var(--dark-bg);
+            border-color: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: 0 0 0 0.2rem rgba(26, 115, 232, 0.25);
+        }
+
+        .form-label {
+            color: var(--text-light);
+            opacity: 0.8;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--marib-color), var(--primary-color));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Quick Stats */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        /* Emergency Section */
+        .emergency-section {
+            background: rgba(234, 67, 53, 0.1);
+            border: 1px solid var(--danger-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .emergency-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .emergency-title {
+            color: var(--danger-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .emergency-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .emergency-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .emergency-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .emergency-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .emergency-priority {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .priority-high {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .priority-medium {
+            background: var(--warning-color);
+            color: black;
+        }
+
+        .priority-low {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* Settings Section */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .settings-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .settings-title {
+            color: var(--marib-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Smooth Transitions */
+        .smooth-transition {
+            transition: all 0.3s ease;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner-inline {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .password-input-group {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+        
+        .password-requirements {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            opacity: 0.8;
+        }
+        
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+        
+        .requirement-item i.fa-check-circle {
+            color: var(--secondary-color);
+        }
+        
+        .requirement-item i.fa-times-circle {
+            color: var(--danger-color);
+        }
+        
+        .database-status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .database-status.connected {
+            background: rgba(52, 168, 53, 0.1);
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+        
+        .app-download {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .app-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* NEW: Sidebar Toggle Buttons in Header */
+        .nav-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar-toggle-btn, .back-to-menu-btn {
+            background: var(--marib-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-toggle-btn:hover, .back-to-menu-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        .back-to-menu-btn {
+            background: var(--secondary-color);
+        }
+        
+        .back-to-menu-btn:hover {
+            background: #28a745;
+        }
+
+        /* Custom Map Marker Styles */
+        .custom-marker {
+            background: var(--card-bg);
+            border: 2px solid var(--marib-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+        }
+        .custom-marker i {
+            margin: 0;
+        }
+        .marker-station { border-color: var(--secondary-color); background: var(--secondary-color); }
+        .marker-transformer { border-color: var(--primary-color); background: var(--primary-color); }
+        .marker-fault { border-color: var(--danger-color); background: var(--danger-color); }
+        .marker-team { border-color: var(--warning-color); background: var(--warning-color); }
+
+        /* Accordion Custom Styles */
+        .accordion-button:not(.collapsed) {
+            color: var(--marib-color);
+            background-color: rgba(255, 107, 53, 0.1);
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--border-color);
+        }
+        .accordion-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+        .accordion-button {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+        }
+        .accordion-button::after {
+            filter: invert(1);
+        }
+        .form-check-input:checked {
+            background-color: var(--marib-color);
+            border-color: var(--marib-color);
+        }
+        .form-switch .form-check-input {
+            background-color: var(--border-color);
+            border-color: var(--border-color);
+        }
+        .form-switch .form-check-input:checked {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        /* Reports Page Styles */
+        .reports-container {
+            display: grid;
+            gap: 20px;
+        }
+        .report-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .report-section h5 {
+            color: var(--marib-color);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .daily-summary-list .list-group-item {
+            background-color: rgba(26, 115, 232, 0.05);
+            border-color: var(--border-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .daily-summary-list .list-group-item i {
+            color: var(--primary-color);
+        }
+        .table-responsive {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .table {
+            --bs-table-bg: var(--card-bg);
+            --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+            --bs-table-hover-bg: rgba(255, 107, 53, 0.1);
+            --bs-table-border-color: var(--border-color);
+            --bs-table-color: var(--text-light);
+            color: var(--text-light);
+        }
+        .table thead th {
+            border-bottom: 2px solid var(--marib-color);
+            color: var(--text-light);
+        }
+        .badge-status-open { background-color: var(--warning-color); }
+        .badge-status-in-progress { background-color: var(--info-color); }
+        .badge-status-resolved { background-color: var(--success-color); }
+        .uploaded-files-list {
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 10px;
+            background: var(--dark-bg);
+        }
+        .uploaded-files-list li {
+            list-style-type: none;
+            padding: 5px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .uploaded-files-list li:last-child {
+            border-bottom: none;
+        }
+        .uploaded-files-list li i {
+            color: var(--secondary-color);
+            margin-left: 10px;
+        }
+
+        /* Print Styles - Customized for each page */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            
+            /* General print styles */
+            .page-section.active, .page-section.active * {
+                visibility: visible;
+            }
+            
+            .page-section.active {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            /* Hide navigation and non-essential elements */
+            .sidebar, .header, .footer, .download-section, .ssl-badge, .demo-mode-badge, .nav-controls, .card-header-custom {
+                display: none !important;
+            }
+            
+            /* Login page print styles */
+            .login-section .login-container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+            
+            /* Dashboard print styles */
+            .dashboard-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+                margin-bottom: 1rem;
+            }
+            
+            /* Emergency reports print styles */
+            .emergency-item {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+            
+            /* Reports page print styles */
+            .report-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            /* Settings page print styles */
+            .settings-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+            
+            /* Ensure content fits on page */
+            .main-content {
+                margin: 0;
+                padding: 1rem;
+            }
+        }
+        
+        /* Contact Section Styles */
+        .contact-bar {
+            background: rgba(26, 115, 232, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .contact-bar h5 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .contact-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            background: var(--dark-bg);
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .contact-item:hover {
+            background: rgba(26, 115, 232, 0.2);
+            transform: translateY(-2px);
+        }
+        .contact-item a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .contact-item i {
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+
+        /* Enhanced Payment Methods with Dropdowns */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary-color);
+            background: rgba(26, 115, 232, 0.1);
+        }
+
+        .payment-method.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            background: var(--success-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .payment-dropdown {
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        .payment-dropdown-content {
+            display: none;
+            background: var(--dark-bg);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            animation: slideDown 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .payment-dropdown.active .payment-dropdown-content {
+            display: block;
+        }
+
+        .payment-option {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        .payment-option:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        /* Enhanced Technical Support with Dropdowns */
+        .support-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .support-category {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .support-category:hover {
+            border-color: var(--info-color);
+            background: rgba(51, 181, 229, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .support-category.selected {
+            border-color: var(--info-color);
+            background: var(--info-color);
+            color: white;
+        }
+
+        .support-category i {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .support-dropdown {
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        .support-dropdown-content {
+            display: none;
+            background: var(--dark-bg);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            animation: slideDown 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .support-dropdown.active .support-dropdown-content {
+            display: block;
+        }
+
+        .support-option {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        .support-option:hover {
+            background: var(--info-color);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .priority-levels {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .priority-level {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .priority-low {
+            background: rgba(0, 200, 81, 0.1);
+            color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .priority-low:hover {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .priority-medium {
+            background: rgba(251, 188, 4, 0.1);
+            color: var(--warning-color);
+            border-color: var(--warning-color);
+        }
+
+        .priority-medium:hover {
+            background: var(--warning-color);
+            color: black;
+        }
+
+        .priority-high {
+            background: rgba(234, 67, 53, 0.1);
+            color: var(--danger-color);
+            border-color: var(--danger-color);
+        }
+
+        .priority-high:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .priority-level.selected {
+            border-color: currentColor;
+            transform: scale(1.05);
+        }
+
+        /* Back Button */
+        .back-button {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: #28a745;
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced Contact Info with Highlighted Numbers */
+        .contact-info-highlight {
+            color: var(--warning-color);
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(251, 188, 4, 0.5);
+            font-size: 1.1rem;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div class="loading-text">جاري تحميل النظام...</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- SSL Certificate Badge -->
+    <div class="ssl-badge">
+        <i class="fas fa-lock"></i>
+        <span>موقع آمن - SSL Certificate</span>
+    </div>
+
+    <!-- Demo Mode Badge -->
+    <div class="demo-mode-badge">
+        <i class="fas fa-flask"></i>
+        <span>وضع العرض التجريبي</span>
+    </div>
+
+    <!-- Download Section -->
+    <div class="download-section">
+        <button class="download-btn" onclick="downloadCompleteSystem()">
+            <i class="fas fa-download"></i>
+            <span>تحميل النظام الكامل</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-bolt"></i> كهرباء منطقة مأرب</h3>
+                <small>مركز التحكم الرئيسي</small>
+            </div>
+
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-details">
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <div class="user-name" id="userName">المستخدم</div>
+                        <span class="user-type-badge" id="userTypeBadge">USER</span>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()" id="logoutBtn" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item" id="dashboardMenu" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>لوحة التحكم الرئيسية</span>
+                </a>
+                <a href="#" class="menu-item restricted" id="faultsMenu" onclick="showSection('faults')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>بيانات الأعطال والبلاغات</span>
+                </a>
+                <a href="#" class="menu-item" id="emergencyMenu" onclick="showSection('emergency')">
+                    <i class="fas fa-ambulance"></i>
+                    <span>البلاغات العاجلة</span>
+                    <span class="notification-badge">5</span>
+                </a>
+                <a href="#" class="menu-item restricted" id="powerMenu" onclick="showSection('power')">
+                    <i class="fas fa-power-off"></i>
+                    <span>محطات التوليد والطاقة</span>
+                </a>
+                <a href="#" class="menu-item restricted" id="reportsMenu" onclick="showSection('reports')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>التقارير والإحصائيات</span>
+                </a>
+                <a href="#" class="menu-item restricted" id="settingsMenu" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <!-- NEW: Navigation Controls Container -->
+                    <div class="nav-controls">
+                        <!-- Button to show when sidebar is hidden -->
+                        <button class="back-to-menu-btn" id="backToMenuBtn" onclick="toggleSidebar()" style="display: none;">
+                            <i class="fas fa-arrow-right"></i>
+                            <span>العودة للقائمة</span>
+                        </button>
+                        <!-- Button to show when sidebar is visible -->
+                        <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" style="display: none;">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                    <span><i class="fas fa-bolt"></i> مركز التحكم ومراقبة خطوط النقل والشبكة - كهرباء منطقة مأرب</span>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">150</div>
+                        <div class="stat-label">ميجاوات منتجة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">170</div>
+                        <div class="stat-label">ميجاوات مستهلكة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">35%</div>
+                        <div class="stat-label">فاقد التيار</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">30K</div>
+                        <div class="stat-label">مشترك</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Login Section -->
+            <section id="loginSection" class="page-section active">
+                <div class="login-section">
+                    <div class="login-header">
+                        <h2><i class="fas fa-bolt"></i> تسجيل الدخول</h2>
+                        <p>اختر نوع المستخدم وأدخل بياناتك</p>
+                    </div>
+
+                    <div class="user-type-selector">
+                        <div class="user-type-card admin" onclick="selectUserType('admin')">
+                            <div class="user-type-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <h6>مدير النظام</h6>
+                            <small>ADMIN</small>
+                        </div>
+                        <div class="user-type-card user" onclick="selectUserType('user')">
+                            <div class="user-type-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h6>مستخدم عادي</h6>
+                            <small>USER</small>
+                        </div>
+                    </div>
+
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="fullName" placeholder="الاسم الثلاثي" required>
+                            <label for="fullName">الاسم الثلاثي</label>
+                        </div>
+                        
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="identifier" placeholder="رقم الهاتف أو رقم المشترك" required>
+                            <label for="identifier">رقم الهاتف أو رقم المشترك</label>
+                        </div>
+
+                        <div class="form-floating" id="passwordField" style="display: none;">
+                            <div class="password-input-group">
+                                <input type="password" class="form-control" id="password" placeholder="كلمة المرور">
+                                <label for="password">كلمة المرور</label>
+                                <button type="button" class="password-toggle" onclick="togglePasswordVisibility()">
+                                    <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="password-requirements">
+                                <div class="requirement-item">
+                                    <i class="fas fa-times-circle" id="lengthCheck"></i>
+                                    <span>8 أحرف على الأقل</span>
+                                </div>
+                                <div class="requirement-item">
+                                    <i class="fas fa-times-circle" id="upperCheck"></i>
+                                    <span>حرف كبير واحد</span>
+                                </div>
+                                <div class="requirement-item">
+                                    <i class="fas fa-times-circle" id="numberCheck"></i>
+                                    <span>رقم واحد</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="error-message" id="loginError">
+                            <i class="fas fa-exclamation-circle"></i>
+                            بيانات الدخول غير صحيحة. يرجى المحاولة مرة أخرى.
+                        </div>
+
+                        <button type="submit" class="btn-login" id="loginBtn" disabled>
+                            <i class="fas fa-sign-in-alt"></i>
+                            تسجيل الدخول
+                        </button>
+                    </form>
+
+                    <div class="database-status connected">
+                        <i class="fas fa-database"></i>
+                        متصل بقاعدة البيانات
+                    </div>
+
+                    <div class="app-download">
+                        <h5>تحميل تطبيق الجوال</h5>
+                        <div class="app-buttons">
+                            <a href="#" class="app-btn">
+                                <i class="fab fa-google-play"></i>
+                                Google Play
+                            </a>
+                            <a href="#" class="app-btn">
+                                <i class="fab fa-app-store"></i>
+                                App Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="page-section">
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--primary-color);">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-value">150</div>
+                        <div class="stat-label">ميجاوات منتجة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--secondary-color);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value">30K</div>
+                        <div class="stat-label">مشترك</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--warning-color);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">أعطال نشطة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--danger-color);">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">بلاغات عاجلة</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header-custom">
+                        <h4 class="card-title">خريطة الشبكة الكهربائية</h4>
+                        <div class="real-time-indicator">
+                            <div class="real-time-dot"></div>
+                            <span>تحديث مباشر</span>
+                        </div>
+                    </div>
+                    <div id="map">
+                        <div class="map-overlay">
+                            <h5>معلومات الشبكة</h5>
+                            <div class="map-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--secondary-color);"></div>
+                                    <span>محطات عمل</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--primary-color);"></div>
+                                    <span>محولات</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--danger-color);"></div>
+                                    <span>أعطال</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--warning-color);"></div>
+                                    <span>فرق صيانة</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="map-controls">
+                            <button class="map-control-btn active" onclick="toggleMapLayer('stations')">
+                                <i class="fas fa-bolt"></i>
+                            </button>
+                            <button class="map-control-btn" onclick="toggleMapLayer('transformers')">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                            <button class="map-control-btn" onclick="toggleMapLayer('faults')">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </button>
+                            <button class="map-control-btn" onclick="toggleMapLayer('teams')">
+                                <i class="fas fa-users"></i>
+                            </button>
+                        </div>
+                        <div class="update-timestamp">
+                            آخر تحديث: <span id="lastUpdate">--:--:--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="emergency-section">
+                    <div class="emergency-header">
+                        <h4 class="emergency-title">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            البلاغات العاجلة - رقم الطوارئ: <span class="contact-info-highlight">31-06302230-771913767</span>
+                        </h4>
+                        <button class="btn btn-danger" onclick="showSection('emergency')">
+                            <i class="fas fa-plus"></i>
+                            بلاغ عاجل جديد
+                        </button>
+                    </div>
+                    <div class="emergency-list">
+                        <div class="emergency-item">
+                            <div class="emergency-priority priority-high">عاجل</div>
+                            <h5>انقطاع التيار - حي الصناعة</h5>
+                            <p>انقطاع كامل للتيار في حي الصناعة يؤثر على 250 مشترك</p>
+                            <small><i class="fas fa-clock"></i> قبل 10 دقائق</small>
+                        </div>
+                        <div class="emergency-item">
+                            <div class="emergency-priority priority-medium">متوسط</div>
+                            <h5>تذبذب في الجهد - منطقة النخيل</h5>
+                            <p>تذبذب في الجهد الكهربائي يؤثر على الأجهزة المنزلية</p>
+                            <small><i class="fas fa-clock"></i> قبل 25 دقيقة</small>
+                        </div>
+                        <div class="emergency-item">
+                            <div class="emergency-priority priority-low">منخفض</div>
+                            <h5>إنارة شارع معطلة - شارع الملك فهد</h5>
+                            <p>عدد 3 أعمدة إنارة معطلة تحتاج إلى صيانة</p>
+                            <small><i class="fas fa-clock"></i> قبل ساعة</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Faults Section -->
+            <section id="faultsSection" class="page-section">
+                <div class="dashboard-card">
+                    <div class="card-header-custom">
+                        <h4 class="card-title">بيانات الأعطال والبلاغات</h4>
+                        <button class="btn btn-primary" onclick="exportFaultsData()">
+                            <i class="fas fa-download"></i>
+                            تصدير البيانات
+                        </button>
+                    </div>
+                    
+                    <div class="tab-navigation">
+                        <button class="tab-btn active" onclick="showTab('active-faults')">الأعطال النشطة</button>
+                        <button class="tab-btn" onclick="showTab('resolved-faults')">الأعطال المعالجة</button>
+                        <button class="tab-btn" onclick="showTab('statistics')">الإحصائيات</button>
+                    </div>
+
+                    <div id="active-faults" class="tab-content active">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم البلاغ</th>
+                                        <th>النوع</th>
+                                        <th>الموقع</th>
+                                        <th>الحالة</th>
+                                        <th>الوقت</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#001</td>
+                                        <td>انقطاع تيار</td>
+                                        <td>حي الصناعة</td>
+                                        <td><span class="badge badge-status-in-progress">قيد المعالجة</span></td>
+                                        <td>10:30</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#002</td>
+                                        <td>تذبذب جهد</td>
+                                        <td>منطقة النخيل</td>
+                                        <td><span class="badge badge-status-open">مفتوح</span></td>
+                                        <td>09:45</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="resolved-faults" class="tab-content">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم البلاغ</th>
+                                        <th>النوع</th>
+                                        <th>الموقع</th>
+                                        <th>وقت البلاغ</th>
+                                        <th>وقت الحل</th>
+                                        <th>المهندس</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#099</td>
+                                        <td>انقطاع تيار</td>
+                                        <td>حي المطار</td>
+                                        <td>08:00</td>
+                                        <td>09:30</td>
+                                        <td>أحمد محمد</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="statistics" class="tab-content">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <canvas id="faultsChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <canvas id="responseTimeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Section -->
+            <section id="emergencySection" class="page-section">
+                <button class="back-button" onclick="showSection('dashboard')">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للوحة التحكم
+                </button>
+
+                <div class="dashboard-card">
+                    <div class="card-header-custom">
+                        <h4 class="card-title">بلاغ عاجل جديد</h4>
+                        <div class="real-time-indicator">
+                            <div class="real-time-dot"></div>
+                            <span>طوارئ 24/7</span>
+                        </div>
+                    </div>
+
+                    <form id="emergencyForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <select class="form-select" id="emergencyType" required>
+                                        <option value="">اختر نوع البلاغ</option>
+                                        <option value="power-outage">انقطاع التيار</option>
+                                        <option value="voltage-fluctuation">تذبذب الجهد</option>
+                                        <option value="fire">حريق كهربائي</option>
+                                        <option value="fallen-wires">أسلاك ساقطة</option>
+                                        <option value="explosion">انفجار محول</option>
+                                        <option value="other">أخرى</option>
+                                    </select>
+                                    <label for="emergencyType">نوع البلاغ</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <select class="form-select" id="emergencyPriority" required>
+                                        <option value="">اختر الأولوية</option>
+                                        <option value="high">عاجل - خطير على الحياة</option>
+                                        <option value="medium">متوسط - يؤثر على منطقة واسعة</option>
+                                        <option value="low">منخفض - مشكلة محلية</option>
+                                    </select>
+                                    <label for="emergencyPriority">مستوى الأولوية</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="emergencyLocation" placeholder="الموقع الدقيق" required>
+                                    <label for="emergencyLocation">الموقع الدقيق</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input type="tel" class="form-control" id="emergencyPhone" placeholder="رقم الهاتف" required>
+                                    <label for="emergencyPhone">رقم الهاتف للتواصل</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <textarea class="form-control" id="emergencyDescription" placeholder="وصف البلاغ" style="height: 100px" required></textarea>
+                            <label for="emergencyDescription">وصف البلاغ</label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="emergencyFiles" class="form-label">إرفاق صور أو فيديو (اختياري)</label>
+                            <input type="file" class="form-control" id="emergencyFiles" multiple accept="image/*,video/*">
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>رقم الطوارئ:</strong> <span class="contact-info-highlight">31-06302230-771913767</span>
+                            <br>يمكنك الاتصال مباشرة في الحالات الطارئة.
+                        </div>
+
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال البلاغ العاجل
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Power Stations Section -->
+            <section id="powerSection" class="page-section">
+                <div class="dashboard-card">
+                    <div class="card-header-custom">
+                        <h4 class="card-title">محطات التوليد والطاقة</h4>
+                        <button class="btn btn-success" onclick="refreshPowerData()">
+                            <i class="fas fa-sync"></i>
+                            تحديث البيانات
+                        </button>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="color: var(--secondary-color);">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="stat-value">150</div>
+                                <div class="stat-label">ميجاوات منتجة</div>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar bg-success" style="width: 75%">75%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="color: var(--primary-color);">
+                                    <i class="fas fa-plug"></i>
+                                </div>
+                                <div class="stat-value">170</div>
+                                <div class="stat-label">ميجاوات مستهلكة</div>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar bg-primary" style="width: 85%">85%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="color: var(--warning-color);">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-value">35%</div>
+                                <div class="stat-label">فاقد التيار</div>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar bg-warning" style="width: 35%">35%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5>حالة المحطات</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>المحطة</th>
+                                        <th>القدرة</th>
+                                        <th>الإنتاج</th>
+                                        <th>الحالة</th>
+                                        <th>آخر صيانة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>محطة مأرب الرئيسية</td>
+                                        <td>100 ميجاوات</td>
+                                        <td>85 ميجاوات</td>
+                                        <td><span class="status-indicator status-online"></span> تعمل</td>
+                                        <td>2024/01/15</td>
+                                    </tr>
+                                    <tr>
+                                        <td>محطة الجوف</td>
+                                        <td>50 ميجاوات</td>
+                                        <td>45 ميجاوات</td>
+                                        <td><span class="status-indicator status-online"></span> تعمل</td>
+                                        <td>2024/01/10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>محطة الصناعة</td>
+                                        <td>25 ميجاوات</td>
+                                        <td>20 ميجاوات</td>
+                                        <td><span class="status-indicator status-warning"></span> صيانة</td>
+                                        <td>2024/01/20</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reportsSection" class="page-section">
+                <div class="reports-container">
+                    <div class="report-section">
+                        <h5><i class="fas fa-chart-line"></i> التقرير اليومي</h5>
+                        <div class="daily-summary-list">
+                            <div class="list-group">
+                                <div class="list-group-item">
+                                    <span>إجمالي الطاقة المنتجة</span>
+                                    <span><strong>1,250 ميجاوات</strong></span>
+                                </div>
+                                <div class="list-group-item">
+                                    <span>إجمالي الطاقة المستهلكة</span>
+                                    <span><strong>1,100 ميجاوات</strong></span>
+                                </div>
+                                <div class="list-group-item">
+                                    <span>عدد الأعطال</span>
+                                    <span><strong>12 عطل</strong></span>
+                                </div>
+                                <div class="list-group-item">
+                                    <span>متوسط وقت الاستجابة</span>
+                                    <span><strong>25 دقيقة</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h5><i class="fas fa-exclamation-triangle"></i> تقارير الأعطال</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>النوع</th>
+                                        <th>العدد</th>
+                                        <th>النسبة</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>انقطاع تيار</td>
+                                        <td>8</td>
+                                        <td>67%</td>
+                                        <td><span class="badge badge-status-in-progress">قيد المعالجة</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>تذبذب جهد</td>
+                                        <td>3</td>
+                                        <td>25%</td>
+                                        <td><span class="badge badge-status-resolved">تم الحل</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>أخرى</td>
+                                        <td>1</td>
+                                        <td>8%</td>
+                                        <td><span class="badge badge-status-open">مفتوح</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h5><i class="fas fa-file-export"></i> تصدير التقارير</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button class="btn btn-primary w-100 mb-2">
+                                    <i class="fas fa-file-pdf"></i>
+                                    تصدير PDF
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button class="btn btn-success w-100 mb-2">
+                                    <i class="fas fa-file-excel"></i>
+                                    تصدير Excel
+                                </button>
+                            </div>
+                        </div>
+                        <div class="uploaded-files-list">
+                            <li><i class="fas fa-file-pdf"></i> تقرير_يناير_2024.pdf</li>
+                            <li><i class="fas fa-file-excel"></i> بيانات_الأعطال.xlsx</li>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="page-section">
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h5 class="settings-title"><i class="fas fa-user-cog"></i> إعدادات المستخدم</h5>
+                        <form>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="userName" placeholder="الاسم">
+                                <label for="userName">الاسم</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="userEmail" placeholder="البريد الإلكتروني">
+                                <label for="userEmail">البريد الإلكتروني</label>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="tel" class="form-control" id="userPhone" placeholder="رقم الهاتف">
+                                <label for="userPhone">رقم الهاتف</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h5 class="settings-title"><i class="fas fa-bell"></i> إعدادات الإشعارات</h5>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                            <label class="form-check-label" for="emailNotifications">
+                                إشعارات البريد الإلكتروني
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="smsNotifications">
+                            <label class="form-check-label" for="smsNotifications">
+                                إشعارات الرسائل النصية
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="emergencyAlerts" checked>
+                            <label class="form-check-label" for="emergencyAlerts">
+                                تنبيهات الطوارئ
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h5 class="settings-title"><i class="fas fa-shield-alt"></i> الأمان والخصوصية</h5>
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control" id="currentPassword" placeholder="كلمة المرور الحالية">
+                            <label for="currentPassword">كلمة المرور الحالية</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control" id="newPassword" placeholder="كلمة المرور الجديدة">
+                            <label for="newPassword">كلمة المرور الجديدة</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="تأكيد كلمة المرور">
+                            <label for="confirmPassword">تأكيد كلمة المرور</label>
+                        </div>
+                        <button type="button" class="btn btn-warning">تغيير كلمة المرور</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h5 class="settings-title"><i class="fas fa-database"></i> إعدادات النظام</h5>
+                        <div class="mb-3">
+                            <label class="form-label">فترة تحديث البيانات</label>
+                            <select class="form-select">
+                                <option>كل 30 ثانية</option>
+                                <option selected>كل دقيقة</option>
+                                <option>كل 5 دقائق</option>
+                                <option>يدوي</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">منطقة عرض الخريطة</label>
+                            <select class="form-select">
+                                <option>جميع المناطق</option>
+                                <option>مأرب</option>
+                                <option>الجوف</option>
+                                <option>الصناعة</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-info">حفظ إعدادات النظام</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contactSection" class="page-section">
+                <div class="contact-bar">
+                    <h5><i class="fas fa-phone-alt"></i> معلومات التواصل المباشر</h5>
+                    <div class="contact-numbers">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:31-06302230-771913767">الهاتف: <span class="contact-info-highlight">31-06302230-771913767</span></a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <a href="tel:771913767">الجوال: <span class="contact-info-highlight">771913767</span></a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@mareb-electricity.gov.ye">البريد: <span class="contact-info-highlight">info@mareb-electricity.gov.ye</span></a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-fax"></i>
+                            <a href="tel:063022329">الفاكس: <span class="contact-info-highlight">063022329</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header-custom">
+                        <h4 class="card-title">اتصل بنا</h4>
+                        <div class="real-time-indicator">
+                            <div class="real-time-dot"></div>
+                            <span>متواجدون 24/7</span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control" id="contactName" placeholder="الاسم الكامل" required>
+                                            <label for="contactName">الاسم الكامل</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating mb-3">
+                                            <input type="email" class="form-control" id="contactEmail" placeholder="البريد الإلكتروني" required>
+                                            <label for="contactEmail">البريد الإلكتروني</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-floating mb-3">
+                                            <input type="tel" class="form-control" id="contactPhone" placeholder="رقم الهاتف" required>
+                                            <label for="contactPhone">رقم الهاتف</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating mb-3">
+                                            <select class="form-select" id="contactSubject" required>
+                                                <option value="">اختر الموضوع</option>
+                                                <option value="complaint">شكوى</option>
+                                                <option value="inquiry">استفسار</option>
+                                                <option value="suggestion">اقتراح</option>
+                                                <option value="emergency">طوارئ</option>
+                                                <option value="billing">فواتير</option>
+                                                <option value="technical">دعم فني</option>
+                                            </select>
+                                            <label for="contactSubject">الموضوع</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    <textarea class="form-control" id="contactMessage" placeholder="الرسالة" style="height: 120px" required></textarea>
+                                    <label for="contactMessage">الرسالة</label>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane"></i>
+                                    إرسال الرسالة
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card bg-dark text-white">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-map-marker-alt"></i> عنوان المكتب الرئيسي</h5>
+                                    <p class="card-text">
+                                        مأرب، شارع الملك فهد<br>
+                                        مبنى كهرباء منطقة مأرب<br>
+                                        صندوق بريدي: 1234
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card bg-dark text-white mt-3">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-clock"></i> ساعات العمل</h5>
+                                    <p class="card-text">
+                                        <strong>الأحد - الخميس:</strong> 8:00 ص - 4:00 م<br>
+                                        <strong>الجمعة:</strong> 8:00 ص - 12:00 م<br>
+                                        <strong>السبت:</strong> مغلق<br>
+                                        <strong>الطوارئ:</strong> 24/7
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info mt-3">
+                                <h6><i class="fas fa-phone-alt"></i> للطوارئ</h6>
+                                <p class="mb-0">
+                                    <strong>الهاتف:</strong> <span class="contact-info-highlight">31-06302230-771913767</span><br>
+                                    <strong>الجوال:</strong> <span class="contact-info-highlight">771913767</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <i class="fas fa-bolt footer-icon"></i>
+            <span class="footer-text">© 2024 كهرباء منطقة مأرب - جميع الحقوق محفوظة</span>
+            <i class="fas fa-bolt footer-icon"></i>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        // Global Variables
+        let currentUser = null;
+        let selectedUserType = null;
+        let map = null;
+        let isSidebarVisible = true;
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hide');
+                initializeApp();
+            }, 2000);
+        });
+
+        function initializeApp() {
+            initializeMap();
+            updateLastUpdateTime();
+            setInterval(updateLastUpdateTime, 1000);
+            checkUserSession();
+            updateNavigationControls();
+        }
+
+        // User Authentication Functions
+        function selectUserType(type) {
+            selectedUserType = type;
+            
+            // Update UI
+            document.querySelectorAll('.user-type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            if (type === 'admin') {
+                document.querySelector('.user-type-card.admin').classList.add('selected');
+                document.getElementById('passwordField').style.display = 'block';
+            } else {
+                document.querySelector('.user-type-card.user').classList.add('selected');
+                document.getElementById('passwordField').style.display = 'none';
+            }
+            
+            validateLoginForm();
+        }
+
+        function validateLoginForm() {
+            const fullName = document.getElementById('fullName').value;
+            const identifier = document.getElementById('identifier').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            
+            let isValid = fullName && identifier;
+            
+            if (selectedUserType === 'admin') {
+                isValid = isValid && password && validatePassword(password);
+            }
+            
+            loginBtn.disabled = !isValid;
+        }
+
+        function validatePassword(password) {
+            const lengthCheck = password.length >= 8;
+            const upperCheck = /[A-Z]/.test(password);
+            const numberCheck = /[0-9]/.test(password);
+            
+            // Update UI
+            document.getElementById('lengthCheck').className = lengthCheck ? 'fas fa-check-circle' : 'fas fa-times-circle';
+            document.getElementById('upperCheck').className = upperCheck ? 'fas fa-check-circle' : 'fas fa-times-circle';
+            document.getElementById('numberCheck').className = numberCheck ? 'fas fa-check-circle' : 'fas fa-times-circle';
+            
+            return lengthCheck && upperCheck && numberCheck;
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const loginBtn = document.getElementById('loginBtn');
+            const loginError = document.getElementById('loginError');
+            
+            // Show loading
+            loginBtn.innerHTML = '<span class="loading-spinner-inline"></span> جاري تسجيل الدخول...';
+            loginBtn.disabled = true;
+            loginError.classList.remove('show');
+            
+            // Simulate authentication
+            setTimeout(() => {
+                const fullName = document.getElementById('fullName').value;
+                const identifier = document.getElementById('identifier').value;
+                
+                // Create user object
+                currentUser = {
+                    name: fullName,
+                    identifier: identifier,
+                    type: selectedUserType,
+                    loginTime: new Date()
+                };
+                
+                // Save session
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Update UI
+                updateUserInterface();
+                
+                // Show dashboard
+                showSection('dashboard');
+                
+                // Reset form
+                document.getElementById('loginForm').reset();
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> تسجيل الدخول';
+                loginBtn.disabled = true;
+                
+            }, 1500);
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUserInterface();
+            showSection('login');
+        }
+
+        function checkUserSession() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserInterface();
+                showSection('dashboard');
+            }
+        }
+
+        function updateUserInterface() {
+            const userInfo = document.getElementById('userInfo');
+            const userName = document.getElementById('userName');
+            const userAvatar = document.getElementById('userAvatar');
+            const userTypeBadge = document.getElementById('userTypeBadge');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            if (currentUser) {
+                userInfo.style.display = 'flex';
+                userName.textContent = currentUser.name;
+                userTypeBadge.textContent = currentUser.type.toUpperCase();
+                
+                if (currentUser.type === 'admin') {
+                    userAvatar.className = 'user-avatar admin';
+                    userTypeBadge.className = 'user-type-badge badge-admin';
+                } else {
+                    userAvatar.className = 'user-avatar user';
+                    userTypeBadge.className = 'user-type-badge badge-user';
+                }
+                
+                logoutBtn.style.display = 'block';
+                
+                // Enable restricted menu items
+                document.querySelectorAll('.menu-item.restricted').forEach(item => {
+                    if (currentUser.type === 'admin') {
+                        item.classList.remove('disabled');
+                    } else {
+                        item.classList.add('disabled');
+                    }
+                });
+            } else {
+                userInfo.style.display = 'none';
+                document.querySelectorAll('.menu-item.restricted').forEach(item => {
+                    item.classList.add('disabled');
+                });
+            }
+        }
+
+        // Navigation Functions
+        function showSection(sectionName) {
+            // Check authentication for restricted sections
+            const restrictedSections = ['dashboard', 'faults', 'power', 'reports', 'settings'];
+            if (restrictedSections.includes(sectionName) && !currentUser) {
+                showSection('login');
+                return;
+            }
+            
+            // Special handling for bills section - redirect to login if not authenticated
+            if (sectionName === 'bills' && !currentUser) {
+                document.getElementById('loginError').innerHTML = '<i class="fas fa-exclamation-circle"></i> يجب تسجيل الدخول للوصول إلى خدمة الفواتير';
+                document.getElementById('loginError').classList.add('show');
+                showSection('login');
+                return;
+            }
+            
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + 'Section');
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Update navigation
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const activeMenuItem = document.getElementById(sectionName + 'Menu');
+            if (activeMenuItem) {
+                activeMenuItem.classList.add('active');
+            }
+            
+            // Update navigation controls
+            updateNavigationControls();
+        }
+
+        function updateNavigationControls() {
+            const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+            const backToMenuBtn = document.getElementById('backToMenuBtn');
+            
+            if (window.innerWidth <= 768) {
+                sidebarToggleBtn.style.display = 'flex';
+                backToMenuBtn.style.display = isSidebarVisible ? 'none' : 'flex';
+            } else {
+                sidebarToggleBtn.style.display = 'none';
+                backToMenuBtn.style.display = 'none';
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backToMenuBtn = document.getElementById('backToMenuBtn');
+            
+            isSidebarVisible = !isSidebarVisible;
+            
+            if (isSidebarVisible) {
+                sidebar.classList.remove('hidden');
+                backToMenuBtn.style.display = 'none';
+            } else {
+                sidebar.classList.add('hidden');
+                backToMenuBtn.style.display = 'flex';
+            }
+        }
+
+        // Map Functions
+        function initializeMap() {
+            // Initialize Leaflet Map
+            map = L.map('map').setView([15.4667, 45.3167], 11); // Marib coordinates
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Add sample markers
+            addMapMarkers();
+        }
+
+        function addMapMarkers() {
+            // Sample station markers
+            const stations = [
+                {lat: 15.4667, lng: 45.3167, name: 'محطة مأرب الرئيسية', type: 'station'},
+                {lat: 15.4867, lng: 45.3267, name: 'محطة الجوف', type: 'station'},
+                {lat: 15.4467, lng: 45.3067, name: 'محطة الصناعة', type: 'station'},
+                {lat: 15.4767, lng: 45.3467, name: 'عطل في الشارع الرئيسي', type: 'fault'},
+                {lat: 15.4567, lng: 45.2967, name: 'فريق صيانة 1', type: 'team'}
+            ];
+            
+            stations.forEach(station => {
+                const iconClass = `marker-${station.type}`;
+                const icon = L.divIcon({
+                    className: 'custom-marker',
+                    html: `<div class="custom-marker ${iconClass}"><i class="fas fa-${getIconForType(station.type)}"></i></div>`,
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 15]
+                });
+                
+                L.marker([station.lat, station.lng], {icon: icon})
+                    .addTo(map)
+                    .bindPopup(station.name);
+            });
+        }
+
+        function getIconForType(type) {
+            const icons = {
+                'station': 'bolt',
+                'transformer': 'exchange-alt',
+                'fault': 'exclamation-triangle',
+                'team': 'users'
+            };
+            return icons[type] || 'map-marker';
+        }
+
+        function toggleMapLayer(layer) {
+            // Toggle map layers functionality
+            document.querySelectorAll('.map-control-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.map-control-btn').classList.add('active');
+        }
+
+        // Tab Functions
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+        }
+
+        // Utility Functions
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-SA');
+            const updateElement = document.getElementById('lastUpdate');
+            if (updateElement) {
+                updateElement.textContent = timeString;
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = document.getElementById('passwordToggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.className = 'fas fa-eye';
+            }
+        }
+
+        function downloadCompleteSystem() {
+            // Simulate system download
+            const link = document.createElement('a');
+            link.href = '#';
+            link.download = 'mareb-electricity-system.zip';
+            link.click();
+        }
+
+        function exportFaultsData() {
+            // Simulate data export
+            alert('جاري تصدير بيانات الأعطال...');
+        }
+
+        function refreshPowerData() {
+            // Simulate data refresh
+            event.target.innerHTML = '<span class="loading-spinner-inline"></span> جاري التحديث...';
+            setTimeout(() => {
+                event.target.innerHTML = '<i class="fas fa-sync"></i> تحديث البيانات';
+                alert('تم تحديث بيانات محطات الطاقة بنجاح');
+            }, 2000);
+        }
+
+        // Form Handlers
+        document.getElementById('loginForm').addEventListener('input', validateLoginForm);
+        
+        document.getElementById('emergencyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم إرسال البلاغ العاجل بنجاح! سيتم الرد عليك في أقرب وقت.');
+            this.reset();
+            showSection('dashboard');
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.');
+            this.reset();
+        });
+
+        // Payment Method Selection
+        function selectPayment(element, method) {
+            // Remove previous selection
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selection to clicked element
+            element.classList.add('selected');
+            
+            // Toggle dropdown
+            const dropdown = element.querySelector('.payment-dropdown');
+            const isActive = dropdown.classList.contains('active');
+            
+            // Close all dropdowns
+            document.querySelectorAll('.payment-dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+            
+            // Open clicked dropdown if it wasn't active
+            if (!isActive) {
+                dropdown.classList.add('active');
+            }
+        }
+
+        // Support Category Selection
+        function selectSupportCategory(element, category) {
+            // Remove previous selection
+            document.querySelectorAll('.support-category').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selection to clicked element
+            element.classList.add('selected');
+            
+            // Toggle dropdown
+            const dropdown = element.querySelector('.support-dropdown');
+            const isActive = dropdown.classList.contains('active');
+            
+            // Close all dropdowns
+            document.querySelectorAll('.support-dropdown').forEach(d => {
+                d.classList.remove('active');
+            });
+            
+            // Open clicked dropdown if it wasn't active
+            if (!isActive) {
+                dropdown.classList.add('active');
+            }
+        }
+
+        // Priority Selection
+        function selectPriority(element, priority) {
+            // Remove previous selection
+            document.querySelectorAll('.priority-level').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selection to clicked element
+            element.classList.add('selected');
+        }
+
+        // Responsive handling
+        window.addEventListener('resize', updateNavigationControls);
+    </script>
+</body>
+</html>
